@@ -1,0 +1,280 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+:root {
+  --bg-color: #2c3e50; /* Dark Slate Blue */
+  --card-color: #34495e; /* Lighter Slate Blue */
+  --primary-text-color: #ecf0f1; /* Light Gray */
+  --secondary-text-color: #bdc3c7; /* Medium Gray */
+  --border-color: #46627f;
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --success-color: #2ecc71; /* Green */
+  --error-color: #e74c3c; /* Red */
+  --accent-color: #3498db; /* Bright Blue */
+}
+
+/* --- General & Layout --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--primary-text-color);
+  font-family: 'Roboto', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--primary-text-color);
+  letter-spacing: 1px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h3 {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+  margin: 40px 0 15px;
+}
+
+h4 {
+  color: var(--secondary-text-color);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* --- Cards & Containers --- */
+.inc-exp-container {
+  background-color: var(--card-color);
+  box-shadow: 0 5px 15px var(--shadow-color);
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.inc-exp-container > div {
+  flex: 1;
+  text-align: center;
+}
+
+.inc-exp-container > div:first-of-type {
+  border-right: 1px solid var(--border-color);
+}
+
+.money {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 5px 0;
+}
+
+.money-plus {
+  color: var(--success-color);
+}
+
+.money-minus {
+  color: var(--error-color);
+}
+
+/* --- Forms & Buttons --- */
+label {
+  display: inline-block;
+  margin: 10px 0;
+  color: var(--secondary-text-color);
+}
+
+input[type='text'],
+input[type='number'],
+input[type='date'],
+select {
+  border: 1px solid transparent;
+  background-color: var(--bg-color);
+  color: var(--primary-text-color);
+  border-radius: 5px;
+  display: block;
+  font-size: 16px;
+  padding: 12px;
+  width: 100%;
+  transition: border-color 0.3s ease;
+}
+
+/* Highlight focus */
+input[type='text']:focus,
+input[type='number']:focus,
+input[type='date']:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* Dropdown styling */
+select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* --- Buttons --- */
+.btn {
+  cursor: pointer;
+  background-color: var(--accent-color);
+  box-shadow: 0 5px 15px var(--shadow-color);
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 20px 0 30px;
+  padding: 12px;
+  width: 100%;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+.btn:focus {
+  outline: 0;
+}
+
+/* Clear Button */
+.btn-clear {
+  cursor: pointer;
+  background-color: var(--error-color);
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+.btn-clear:hover {
+  background-color: #c0392b;
+}
+
+/* --- Transaction History List --- */
+.list {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 40px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.list li {
+  background-color: var(--card-color);
+  box-shadow: 0 3px 10px var(--shadow-color);
+  color: var(--primary-text-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 5px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.list li:hover {
+  transform: scale(1.03);
+}
+
+.list li.plus {
+  border-right: 5px solid var(--success-color);
+}
+
+.list li.minus {
+  border-right: 5px solid var(--error-color);
+}
+
+/* ✅ New: Styling for transaction details (date + mode) */
+.list li div {
+  display: flex;
+  flex-direction: column;
+}
+
+.list li div strong {
+  font-size: 1rem;
+  color: var(--primary-text-color);
+}
+
+.list li div small {
+  color: var(--secondary-text-color);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+/* Delete button */
+.delete-btn {
+  cursor: pointer;
+  background-color: var(--error-color);
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  line-height: 20px;
+  padding: 2px 5px;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(-110%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.list li:hover .delete-btn {
+  opacity: 1;
+  transform: translate(-100%, -50%);
+}
+
+/* --- Chart Container --- */
+.chart-container {
+  background-color: var(--card-color);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px var(--shadow-color);
+  margin-top: 20px;
+}
+
+/* --- Custom Scrollbar Styling --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2980b9;
+}

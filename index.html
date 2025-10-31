@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icons8-money-48.png">
+
+    <title>My Pocket</title>
+    <link rel="stylesheet" href="expensetrackers.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- Styles for the Welcome Screen Animation (Horizontal) --- */
+        .shutter {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 50vw; /* Each shutter is half the viewport width */
+            background-color: var(--bg-color);
+            z-index: 100;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #shutter-right {
+            left: 50vw; /* Position the right shutter on the right half */
+        }
+        .shutter.open {
+            transform: translateX(-100%); /* Slide left shutter off-screen to the left */
+        }
+        #shutter-right.open {
+            transform: translateX(100%); /* Slide right shutter off-screen to the right */
+        }
+        .welcome-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 101;
+            transition: opacity 0.5s ease-out;
+        }
+        .welcome-title { font-size: 3rem; }
+        .welcome-subtitle { font-size: 1.2rem; color: var(--secondary-text-color); margin-top: 5px; }
+        .btn-start { margin-top: 25px; padding: 10px 25px; }
+        .hidden { display: none; }
+
+        /* --- Styles for the Enhanced Dashboard --- */
+        .dashboard-header {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px;
+            text-align: left;
+        }
+        .greeting { font-size: 1.5rem; font-weight: 700; }
+        .quick-stats-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        .stat-card i { font-size: 1.5rem; color: var(--accent-color); margin-bottom: 10px; }
+        .stat-card h4 { font-size: 0.8rem; margin-bottom: 5px; }
+        .stat-value { font-size: 1.2rem; font-weight: 700; color: var(--primary-text-color); }
+        #empty-list-message { text-align: center; color: var(--secondary-text-color); padding: 40px 0; display: none; }
+        
+        /* --- General Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+             animation: fadeIn 0.8s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: Welcome Screen (Visible by default) -->
+    <div id="welcome-screen">
+        <!-- Changed to left and right shutters -->
+        <div id="shutter-left" class="shutter"></div>
+        <div id="shutter-right" class="shutter"></div>
+        <div class="welcome-container">
+            <h1 class="welcome-title">My Pocket</h1>
+            <p class="welcome-subtitle">Your Personal Expense Tracker</p>
+           <button id="start-btn" class="btn btn-start funny-btn">Start</button>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Main Dashboard (Hidden by default) -->
+    <div id="dashboard-screen" class="container hidden">
+
+        <div class="fade-in" style="animation-delay: 0.1s;">
+            <h4>Your Balance</h4>
+            <h1 id="balance">&#8377;0.00</h1>
+        </div>
+        
+        <div class="inc-exp-container fade-in" style="animation-delay: 0.2s;">
+            <div>
+                <h4>Income</h4>
+                <p id="money-plus" class="money-plus">+&#8377;0.00</p>
+            </div>
+            <div>
+                <h4>Expense</h4>
+                <p id="money-minus" class="money-minus">-&#8377;0.00</p>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>History</h3>
+            <button id="clear-btn" class="btn-clear">Clear History</button>
+        </div>
+
+        <div id="empty-list-message">
+            <p>No transactions yet. Add one to get started!</p>
+        </div>
+
+        <ul id="list" class="list"></ul>
+
+        <a href="transaction.html" class="btn">Add New Transaction</a>
+        <a href="janalytics.html" class="btn" style="background-color: #8e44ad; margin-top: -10px;">View Analytics</a>
+    </div>
+
+    <script>
+        // --- PAGE TRANSITION & GREETING LOGIC ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const dashboardScreen = document.getElementById('dashboard-screen');
+
+            // *** THE FIX IS HERE ***
+            // Check if the welcome screen has been shown in this session
+            if (sessionStorage.getItem('welcomeShown') === 'true') {
+                // If yes, hide welcome and show dashboard immediately
+                welcomeScreen.classList.add('hidden');
+                dashboardScreen.classList.remove('hidden');
+            } else {
+                // If no, set up the start button click event
+                const startBtn = document.getElementById('start-btn');
+                startBtn.addEventListener('click', () => {
+                    // Set the flag in session storage so it doesn't show again
+                    sessionStorage.setItem('welcomeShown', 'true');
+
+                    // Animate shutters horizontally
+                    document.getElementById('shutter-left').classList.add('open');
+                    document.getElementById('shutter-right').classList.add('open');
+                    welcomeScreen.style.opacity = '0'; // Fade out welcome text
+
+                    // Switch screens after animation
+                    setTimeout(() => {
+                        welcomeScreen.classList.add('hidden');
+                        dashboardScreen.classList.remove('hidden');
+                        dashboardScreen.classList.add('fade-in');
+                    }, 1000); 
+                });
+            }
+
+            // Set greeting message (runs regardless of welcome screen state)
+            const hour = new Date().getHours();
+            const greetingElement = document.getElementById('greeting');
+            if (hour < 12) {
+                greetingElement.textContent = 'Good morning!';
+            } else if (hour < 18) {
+                greetingElement.textContent = 'Good afternoon!';
+            } else {
+                greetingElement.textContent = 'Good evening!';
+            }
+        });
+    </script>
+    
+    <!-- Your main script file MUST be linked last to manage the dashboard -->
+    <script src="trackerscript.js"></script>
+</body>
+</html>
+

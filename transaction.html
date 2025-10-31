@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icons8-money-48.png">
+    <title>Add Transaction - Expense Tracker</title>
+    <link rel="stylesheet" href="expensetrackers.css">
+</head>
+<body>
+    <h2>Add New Transaction</h2>
+    <div class="container">
+        <a href="index.html" style="display: block; margin-bottom: 20px;">&larr; Back to Dashboard</a>
+    
+        <form id="form">
+            <div class="form-control">
+                <label for="text">Text</label>
+                <input type="text" id="text" placeholder="Enter name" required />
+            </div>
+
+            <div class="form-control">
+                <label for="amount">Amount <br> (negative - expense, positive - income)</label>
+                <input type="number" id="amount" placeholder="Enter amount" required>
+            </div>
+
+            <div class="form-control">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-control">
+                <label for="mode">Mode of Payment</label>
+                <select id="mode" required>
+                    <option value="" disabled selected>Select mode</option>
+                    <option value="cash">Cash</option>
+                    <option value="upi">Online (UPI)</option>
+                    <option value="card">Card</option>
+                    <option value="cheque">Cheque</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <button class="btn">Submit</button>
+        </form>
+    </div>
+
+    <script src="trackerscript.js"></script>
+</body>
+</html>
